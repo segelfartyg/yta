@@ -1,0 +1,1 @@
+/usr/sbin/cc -g -Wl,--dependency-file=CMakeFiles/yta.dir/link.d CMakeFiles/yta.dir/main.c.o "CMakeFiles/yta.dir/xdg-shell-protocol.c.o" "CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o" -o yta  -lglfw -lGL -lwayland-client -lwayland-cursor -lwayland-egl -lm

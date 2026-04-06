@@ -1,0 +1,3 @@
+/home/segelfartyg/repos/yta/build/CMakeFiles/yta.dir
+/home/segelfartyg/repos/yta/build/CMakeFiles/edit_cache.dir
+/home/segelfartyg/repos/yta/build/CMakeFiles/rebuild_cache.dir

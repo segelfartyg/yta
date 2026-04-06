@@ -1,0 +1,20 @@
+[
+{
+  "directory": "/home/segelfartyg/repos/yta/build",
+  "command": "/usr/sbin/cc  -I/home/segelfartyg/repos/yta/. -g -o CMakeFiles/yta.dir/main.c.o -c /home/segelfartyg/repos/yta/main.c",
+  "file": "/home/segelfartyg/repos/yta/main.c",
+  "output": "CMakeFiles/yta.dir/main.c.o"
+},
+{
+  "directory": "/home/segelfartyg/repos/yta/build",
+  "command": "/usr/sbin/cc  -I/home/segelfartyg/repos/yta/. -g -o CMakeFiles/yta.dir/xdg-shell-protocol.c.o -c /home/segelfartyg/repos/yta/xdg-shell-protocol.c",
+  "file": "/home/segelfartyg/repos/yta/xdg-shell-protocol.c",
+  "output": "CMakeFiles/yta.dir/xdg-shell-protocol.c.o"
+},
+{
+  "directory": "/home/segelfartyg/repos/yta/build",
+  "command": "/usr/sbin/cc  -I/home/segelfartyg/repos/yta/. -g -o CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o -c /home/segelfartyg/repos/yta/wlr-layer-shell-unstable-v1-client-protocol.c",
+  "file": "/home/segelfartyg/repos/yta/wlr-layer-shell-unstable-v1-client-protocol.c",
+  "output": "CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o"
+}
+]
