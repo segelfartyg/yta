@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/segelfartyg/repos/yta/glad.c" "CMakeFiles/yta.dir/glad.c.o" "gcc" "CMakeFiles/yta.dir/glad.c.o.d"
   "/home/segelfartyg/repos/yta/main.c" "CMakeFiles/yta.dir/main.c.o" "gcc" "CMakeFiles/yta.dir/main.c.o.d"
   "/home/segelfartyg/repos/yta/wlr-layer-shell-unstable-v1-client-protocol.c" "CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o" "gcc" "CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o.d"
   "/home/segelfartyg/repos/yta/xdg-shell-protocol.c" "CMakeFiles/yta.dir/xdg-shell-protocol.c.o" "gcc" "CMakeFiles/yta.dir/xdg-shell-protocol.c.o.d"

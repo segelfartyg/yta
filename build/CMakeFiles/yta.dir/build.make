@@ -86,10 +86,24 @@ CMakeFiles/yta.dir/main.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/yta.dir/main.c.s"
 	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/segelfartyg/repos/yta/main.c -o CMakeFiles/yta.dir/main.c.s
 
+CMakeFiles/yta.dir/glad.c.o: CMakeFiles/yta.dir/flags.make
+CMakeFiles/yta.dir/glad.c.o: /home/segelfartyg/repos/yta/glad.c
+CMakeFiles/yta.dir/glad.c.o: CMakeFiles/yta.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/segelfartyg/repos/yta/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/yta.dir/glad.c.o"
+	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/yta.dir/glad.c.o -MF CMakeFiles/yta.dir/glad.c.o.d -o CMakeFiles/yta.dir/glad.c.o -c /home/segelfartyg/repos/yta/glad.c
+
+CMakeFiles/yta.dir/glad.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/yta.dir/glad.c.i"
+	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/segelfartyg/repos/yta/glad.c > CMakeFiles/yta.dir/glad.c.i
+
+CMakeFiles/yta.dir/glad.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/yta.dir/glad.c.s"
+	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/segelfartyg/repos/yta/glad.c -o CMakeFiles/yta.dir/glad.c.s
+
 CMakeFiles/yta.dir/xdg-shell-protocol.c.o: CMakeFiles/yta.dir/flags.make
 CMakeFiles/yta.dir/xdg-shell-protocol.c.o: /home/segelfartyg/repos/yta/xdg-shell-protocol.c
 CMakeFiles/yta.dir/xdg-shell-protocol.c.o: CMakeFiles/yta.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/segelfartyg/repos/yta/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/yta.dir/xdg-shell-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/segelfartyg/repos/yta/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/yta.dir/xdg-shell-protocol.c.o"
 	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/yta.dir/xdg-shell-protocol.c.o -MF CMakeFiles/yta.dir/xdg-shell-protocol.c.o.d -o CMakeFiles/yta.dir/xdg-shell-protocol.c.o -c /home/segelfartyg/repos/yta/xdg-shell-protocol.c
 
 CMakeFiles/yta.dir/xdg-shell-protocol.c.i: cmake_force
@@ -103,7 +117,7 @@ CMakeFiles/yta.dir/xdg-shell-protocol.c.s: cmake_force
 CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o: CMakeFiles/yta.dir/flags.make
 CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o: /home/segelfartyg/repos/yta/wlr-layer-shell-unstable-v1-client-protocol.c
 CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o: CMakeFiles/yta.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/segelfartyg/repos/yta/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/segelfartyg/repos/yta/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o"
 	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o -MF CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o.d -o CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o -c /home/segelfartyg/repos/yta/wlr-layer-shell-unstable-v1-client-protocol.c
 
 CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.i: cmake_force
@@ -117,6 +131,7 @@ CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.s: cmake_force
 # Object files for target yta
 yta_OBJECTS = \
 "CMakeFiles/yta.dir/main.c.o" \
+"CMakeFiles/yta.dir/glad.c.o" \
 "CMakeFiles/yta.dir/xdg-shell-protocol.c.o" \
 "CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o"
 
@@ -124,12 +139,13 @@ yta_OBJECTS = \
 yta_EXTERNAL_OBJECTS =
 
 yta: CMakeFiles/yta.dir/main.c.o
+yta: CMakeFiles/yta.dir/glad.c.o
 yta: CMakeFiles/yta.dir/xdg-shell-protocol.c.o
 yta: CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o
 yta: CMakeFiles/yta.dir/build.make
 yta: CMakeFiles/yta.dir/compiler_depend.ts
 yta: CMakeFiles/yta.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/segelfartyg/repos/yta/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking C executable yta"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/segelfartyg/repos/yta/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking C executable yta"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/yta.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

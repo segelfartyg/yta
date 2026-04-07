@@ -7,6 +7,12 @@
 },
 {
   "directory": "/home/segelfartyg/repos/yta/build",
+  "command": "/usr/sbin/cc  -I/home/segelfartyg/repos/yta/. -g -o CMakeFiles/yta.dir/glad.c.o -c /home/segelfartyg/repos/yta/glad.c",
+  "file": "/home/segelfartyg/repos/yta/glad.c",
+  "output": "CMakeFiles/yta.dir/glad.c.o"
+},
+{
+  "directory": "/home/segelfartyg/repos/yta/build",
   "command": "/usr/sbin/cc  -I/home/segelfartyg/repos/yta/. -g -o CMakeFiles/yta.dir/xdg-shell-protocol.c.o -c /home/segelfartyg/repos/yta/xdg-shell-protocol.c",
   "file": "/home/segelfartyg/repos/yta/xdg-shell-protocol.c",
   "output": "CMakeFiles/yta.dir/xdg-shell-protocol.c.o"

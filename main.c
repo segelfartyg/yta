@@ -1,4 +1,5 @@
 #define _POSIX_C_SOURCE 200112L
+#include <GLES3/gl3.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
@@ -11,6 +12,30 @@
 #include "xdg-shell-client-protocol.h"
 #include "wlr-layer-shell-unstable-v1-client-protocol.h"
 #include <assert.h>
+#include <EGL/egl.h>
+#include <GL/gl.h>
+#include <wayland-egl.h>
+#include <stdio.h>
+
+const char *vertex_src =
+    "#version 300 es\n"
+    "\n"
+    "layout(location = 0) in vec2 position;\n"
+    "\n"
+    "void main() {\n"
+    "    gl_Position = vec4(position, 0.0, 1.0);\n"
+    "}\n";
+
+const char *fragment_src =
+    "#version 300 es\n"
+    "\n"
+    "precision mediump float;\n"
+    "\n"
+    "out vec4 fragColor;\n"
+    "\n"
+    "void main() {\n"
+    "    fragColor = vec4(1.0, 0.0, 0.0, 1.0);\n"
+    "}\n";
 
 /* Shared memory support code */
 static void
@@ -63,7 +88,7 @@ allocate_shm_file(size_t size)
     }
     return fd;
 }
-
+const int width = 640, height = 480;
 /* Wayland code */
 struct client_state
 {
@@ -76,6 +101,17 @@ struct client_state
     struct wl_output *wl_output;
     struct zwlr_layer_shell_v1 *layer_shell;
     struct zwlr_layer_surface_v1 *layer_surface;
+
+    // OpenGL stuff
+    GLuint shader_program;
+    GLuint VAO;
+    GLuint VBO;
+    // EGL STUFF
+    EGLDisplay egl_display;
+    EGLContext egl_context;
+    EGLSurface egl_surface;
+    EGLConfig config;
+    struct wl_egl_window *egl_window;
 };
 
 static void
@@ -89,48 +125,18 @@ static const struct wl_buffer_listener wl_buffer_listener = {
     .release = wl_buffer_release,
 };
 
-static struct wl_buffer *
-draw_frame(struct client_state *state)
+static void draw_frame(struct client_state *state)
 {
-    const int width = 640, height = 480;
-    int stride = width * 4;
-    int size = stride * height;
+    glClearColor(0.1f, 0.1f, 0.2f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glUseProgram(state->shader_program);
+    glBindVertexArray(state->VAO);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
 
-    int fd = allocate_shm_file(size);
-    if (fd == -1)
-    {
-        return NULL;
-    }
+    eglSwapBuffers(state->egl_display, state->egl_surface); // ← only Wayland-specific line
 
-    uint32_t *data = mmap(NULL, size,
-                          PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-    if (data == MAP_FAILED)
-    {
-        close(fd);
-        return NULL;
-    }
-
-    struct wl_shm_pool *pool = wl_shm_create_pool(state->wl_shm, fd, size);
-    struct wl_buffer *buffer = wl_shm_pool_create_buffer(pool, 0,
-                                                         width, height, stride, WL_SHM_FORMAT_XRGB8888);
-    wl_shm_pool_destroy(pool);
-    close(fd);
-
-    /* Draw checkerboxed background */
-    for (int y = 0; y < height; ++y)
-    {
-        for (int x = 0; x < width; ++x)
-        {
-            if ((x + y / 8 * 8) % 16 < 8)
-                data[y * width + x] = 0xFF666666;
-            else
-                data[y * width + x] = 0xFFEEEEEE;
-        }
-    }
-
-    munmap(data, size);
-    wl_buffer_add_listener(buffer, &wl_buffer_listener, NULL);
-    return buffer;
+    // ... draw your Blender model here ...
+    // eglSwapBuffers(state->egl_display, state->egl_surface);
 }
 
 static void layer_surface_configure(void *data,
@@ -140,9 +146,77 @@ static void layer_surface_configure(void *data,
     struct client_state *state = (struct client_state *)data;
     zwlr_layer_surface_v1_ack_configure(surface, serial);
 
-    struct wl_buffer *buffer = draw_frame(state);
-    wl_surface_attach(state->layer_wl_surface, buffer, 0, 0);
-    wl_surface_commit(state->layer_wl_surface);
+    if (!state->egl_window)
+    {
+        state->egl_window = wl_egl_window_create(state->layer_wl_surface, width, height);
+        state->egl_surface = eglCreateWindowSurface(state->egl_display, state->config,
+                                                    (EGLNativeWindowType)state->egl_window, NULL);
+        eglMakeCurrent(state->egl_display, state->egl_surface,
+                       state->egl_surface, state->egl_context);
+
+        GLuint vert = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vert, 1, &vertex_src, NULL);
+        glCompileShader(vert);
+        GLint ok;
+        glGetShaderiv(vert, GL_COMPILE_STATUS, &ok);
+        if (!ok)
+        {
+            char log[512];
+            glGetShaderInfoLog(vert, sizeof(log), NULL, log);
+            fprintf(stderr, "vertex shader error: %s\n", log);
+        }
+
+        GLuint frag = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(frag, 1, &fragment_src, NULL);
+        glCompileShader(frag);
+
+        GLint ok2;
+        glGetShaderiv(vert, GL_COMPILE_STATUS, &ok);
+        if (!ok2)
+        {
+            char log[512];
+            glGetShaderInfoLog(vert, sizeof(log), NULL, log);
+            fprintf(stderr, "vertex shader error: %s\n", log);
+        }
+
+        GLuint program = glCreateProgram();
+        state->shader_program = program;
+
+        glAttachShader(program, vert);
+        glAttachShader(program, frag);
+        glLinkProgram(program);
+        //      GLint ok3;
+        //        glGetProgramiv(program, GL_LINK_STATUS, &ok3);
+        // if (!ok3)
+        // {
+        //     char log[512];
+        //     glGetProgramInfoLog(program, sizeof(log), NULL, log);
+        //     fprintf(stderr, "link error: %s\n", log);
+        // }
+        // fprintf(stderr, "shader_program: %u\n", program);
+
+        float vertices[] = {
+            0.0f,
+            0.5f,
+            -0.5f,
+            -0.5f,
+            0.5f,
+            -0.5f,
+        };
+
+        glGenVertexArrays(1, &state->VAO);
+        glBindVertexArray(state->VAO);
+
+        glGenBuffers(1, &state->VBO);
+        glBindBuffer(GL_ARRAY_BUFFER, state->VBO);
+        glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+        glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, NULL);
+        glEnableVertexAttribArray(0);
+        glViewport(0, 0, width, height);
+    }
+
+    draw_frame(state);
 }
 
 static void layer_surface_closed(void *data,
@@ -231,10 +305,34 @@ static void create_layer_surface(struct client_state *state)
 int main(int argc, char *argv[])
 {
     struct client_state state = {0};
+
     state.wl_display = wl_display_connect(NULL);
+    state.egl_display = eglGetDisplay((EGLNativeDisplayType)state.wl_display);
     state.wl_registry = wl_display_get_registry(state.wl_display);
     wl_registry_add_listener(state.wl_registry, &wl_registry_listener, &state);
     wl_display_roundtrip(state.wl_display);
+
+    eglInitialize(state.egl_display, NULL, NULL);
+    eglBindAPI(EGL_OPENGL_ES_API);
+
+    EGLint attribs[] = {
+        EGL_RENDERABLE_TYPE, EGL_OPENGL_ES3_BIT, // ← fix this
+        EGL_RED_SIZE, 8, EGL_GREEN_SIZE, 8,
+        EGL_BLUE_SIZE, 8, EGL_ALPHA_SIZE, 8,
+        EGL_NONE};
+    EGLint n;
+    eglChooseConfig(state.egl_display, attribs, &state.config, 1, &n);
+    if (n == 0)
+    {
+        fprintf(stderr, "eglChooseConfig failed: no matching config\n");
+        return 1;
+    }
+    EGLint ctx_attribs[] = {
+        EGL_CONTEXT_MAJOR_VERSION, 3,
+        EGL_CONTEXT_MINOR_VERSION, 0,
+        EGL_NONE};
+    state.egl_context = eglCreateContext(state.egl_display, state.config,
+                                         EGL_NO_CONTEXT, ctx_attribs);
 
     create_layer_surface(&state);
     while (wl_display_dispatch(state.wl_display))

@@ -85,12 +85,12 @@ clean: CMakeFiles/yta.dir/clean
 CMakeFiles/yta.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/yta.dir/build.make CMakeFiles/yta.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/yta.dir/build.make CMakeFiles/yta.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/segelfartyg/repos/yta/build/CMakeFiles --progress-num=1,2,3,4 "Built target yta"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/segelfartyg/repos/yta/build/CMakeFiles --progress-num=1,2,3,4,5 "Built target yta"
 .PHONY : CMakeFiles/yta.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/yta.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/segelfartyg/repos/yta/build/CMakeFiles 4
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/segelfartyg/repos/yta/build/CMakeFiles 5
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/yta.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/segelfartyg/repos/yta/build/CMakeFiles 0
 .PHONY : CMakeFiles/yta.dir/rule
@@ -102,7 +102,7 @@ yta: CMakeFiles/yta.dir/rule
 # codegen rule for target.
 CMakeFiles/yta.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/yta.dir/build.make CMakeFiles/yta.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/segelfartyg/repos/yta/build/CMakeFiles --progress-num=1,2,3,4 "Finished codegen for target yta"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/segelfartyg/repos/yta/build/CMakeFiles --progress-num=1,2,3,4,5 "Finished codegen for target yta"
 .PHONY : CMakeFiles/yta.dir/codegen
 
 # clean rule for target.

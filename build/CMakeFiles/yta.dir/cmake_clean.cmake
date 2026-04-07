@@ -1,5 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/yta.dir/link.d"
+  "CMakeFiles/yta.dir/glad.c.o"
+  "CMakeFiles/yta.dir/glad.c.o.d"
   "CMakeFiles/yta.dir/main.c.o"
   "CMakeFiles/yta.dir/main.c.o.d"
   "CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o"

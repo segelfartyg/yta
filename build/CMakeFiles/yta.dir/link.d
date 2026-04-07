@@ -3,6 +3,7 @@ yta: \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o \
   CMakeFiles/yta.dir/main.c.o \
+  CMakeFiles/yta.dir/glad.c.o \
   CMakeFiles/yta.dir/xdg-shell-protocol.c.o \
   CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/libglfw.so \
@@ -15,6 +16,7 @@ yta: \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/libm.so \
   /usr/lib/libm.so.6 \
   /usr/lib/libmvec.so.1 \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/libEGL.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/libgcc.a \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/libgcc_s.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/libgcc_s.so \
@@ -59,6 +61,8 @@ yta: \
 
 CMakeFiles/yta.dir/main.c.o:
 
+CMakeFiles/yta.dir/glad.c.o:
+
 CMakeFiles/yta.dir/xdg-shell-protocol.c.o:
 
 CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o:
@@ -82,6 +86,8 @@ CMakeFiles/yta.dir/wlr-layer-shell-unstable-v1-client-protocol.c.o:
 /usr/lib/libm.so.6:
 
 /usr/lib/libmvec.so.1:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/libEGL.so:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/libgcc.a:
 

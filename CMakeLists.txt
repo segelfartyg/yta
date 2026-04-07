@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10.0)
 project(yta VERSION 0.1.0 LANGUAGES C C)
-add_executable(yta main.c xdg-shell-protocol.c wlr-layer-shell-unstable-v1-client-protocol.c)
+add_executable(yta main.c glad.c xdg-shell-protocol.c wlr-layer-shell-unstable-v1-client-protocol.c)
 include_directories(.)
-target_link_libraries(yta PRIVATE glfw GL wayland-client wayland-cursor wayland-egl m)
+target_link_libraries(yta PRIVATE glfw GL wayland-client wayland-cursor wayland-egl m EGL) 

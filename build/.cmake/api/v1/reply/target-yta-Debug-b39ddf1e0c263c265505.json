@@ -69,7 +69,8 @@
 			[
 				0,
 				1,
-				2
+				2,
+				3
 			]
 		}
 	],
@@ -111,6 +112,11 @@
 				"backtrace" : 2,
 				"fragment" : "-lm",
 				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-lEGL",
+				"role" : "libraries"
 			}
 		],
 		"language" : "C"
@@ -140,6 +146,10 @@
 		{
 			"backtrace" : 2,
 			"fragment" : "m"
+		},
+		{
+			"backtrace" : 2,
+			"fragment" : "EGL"
 		}
 	],
 	"name" : "yta",
@@ -157,7 +167,8 @@
 			[
 				0,
 				1,
-				2
+				2,
+				3
 			]
 		}
 	],
@@ -167,6 +178,12 @@
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
 			"path" : "main.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "glad.c",
 			"sourceGroupIndex" : 0
 		},
 		{
