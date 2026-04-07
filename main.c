@@ -71,7 +71,6 @@ struct client_state
     struct wl_registry *wl_registry;
     struct wl_shm *wl_shm;
     struct wl_compositor *wl_compositor;
-    struct xdg_wm_base *xdg_wm_base;
     struct wl_surface *wl_surface;
     struct wl_surface *layer_wl_surface;
     struct wl_output *wl_output;
