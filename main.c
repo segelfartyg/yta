@@ -15,6 +15,7 @@
 #include <EGL/egl.h>
 #include <GL/gl.h>
 #include <wayland-egl.h>
+#include <math.h>
 #include <stdio.h>
 
 const char *vertex_src =
@@ -32,9 +33,10 @@ const char *fragment_src =
     "precision mediump float;\n"
     "\n"
     "out vec4 fragColor;\n"
+    "uniform float green;\n"
     "\n"
     "void main() {\n"
-    "    fragColor = vec4(1.0, 0.0, 0.0, 1.0);\n"
+    "    fragColor = vec4(0.5, green, 0.0, 1.0);\n"
     "}\n";
 
 /* Shared memory support code */
@@ -112,6 +114,7 @@ struct client_state
     EGLSurface egl_surface;
     EGLConfig config;
     struct wl_egl_window *egl_window;
+    struct timespec start_time;
 };
 
 static void
@@ -125,18 +128,41 @@ static const struct wl_buffer_listener wl_buffer_listener = {
     .release = wl_buffer_release,
 };
 
+static void frame_done(void *data, struct wl_callback *cb, uint32_t time);
+
+static const struct wl_callback_listener frame_listener = {
+    .done = frame_done,
+};
+
 static void draw_frame(struct client_state *state)
 {
-    glClearColor(0.1f, 0.1f, 0.2f, 1.0f);
+    struct timespec now;
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    double elapsed = (now.tv_sec - state->start_time.tv_sec) +
+                     (now.tv_nsec - state->start_time.tv_nsec) / 1e9;
+    float green = (sinf((float)elapsed) + 1.0f) / 2.0f;
+
+    glClearColor(1.0f, 0.1f, 0.2f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
     glUseProgram(state->shader_program);
     glBindVertexArray(state->VAO);
+
+    int location = glGetUniformLocation(state->shader_program, "green");
+    glUniform1f(location, green);
+
     glDrawArrays(GL_TRIANGLES, 0, 3);
 
-    eglSwapBuffers(state->egl_display, state->egl_surface); // ← only Wayland-specific line
+    struct wl_callback *cb = wl_surface_frame(state->layer_wl_surface);
+    wl_callback_add_listener(cb, &frame_listener, state);
+    wl_surface_commit(state->layer_wl_surface);
 
-    // ... draw your Blender model here ...
-    // eglSwapBuffers(state->egl_display, state->egl_surface);
+    eglSwapBuffers(state->egl_display, state->egl_surface);
+}
+
+static void frame_done(void *data, struct wl_callback *cb, uint32_t time)
+{
+    wl_callback_destroy(cb);
+    draw_frame((struct client_state *)data);
 }
 
 static void layer_surface_configure(void *data,
@@ -148,6 +174,7 @@ static void layer_surface_configure(void *data,
 
     if (!state->egl_window)
     {
+        clock_gettime(CLOCK_MONOTONIC, &state->start_time);
         state->egl_window = wl_egl_window_create(state->layer_wl_surface, width, height);
         state->egl_surface = eglCreateWindowSurface(state->egl_display, state->config,
                                                     (EGLNativeWindowType)state->egl_window, NULL);
