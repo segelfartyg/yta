@@ -3,7 +3,6 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
-#include <stdbool.h>
 #include <string.h>
 #include <sys/mman.h>
 #include <time.h>
@@ -17,27 +16,23 @@
 #include <wayland-egl.h>
 #include <math.h>
 #include <stdio.h>
+#include <string>
 
-const char *vertex_src =
-    "#version 300 es\n"
-    "\n"
-    "layout(location = 0) in vec2 position;\n"
-    "\n"
-    "void main() {\n"
-    "    gl_Position = vec4(position, 0.0, 1.0);\n"
-    "}\n";
-
-const char *fragment_src =
-    "#version 300 es\n"
-    "\n"
-    "precision mediump float;\n"
-    "\n"
-    "out vec4 fragColor;\n"
-    "uniform float green;\n"
-    "\n"
-    "void main() {\n"
-    "    fragColor = vec4(0.5, green, 0.0, 1.0);\n"
-    "}\n";
+static std::string load_shader_src(const char *path)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f) {
+        fprintf(stderr, "failed to open shader: %s\n", path);
+        return {};
+    }
+    fseek(f, 0, SEEK_END);
+    long len = ftell(f);
+    rewind(f);
+    std::string src(len, '\0');
+    fread(src.data(), 1, len, f);
+    fclose(f);
+    return src;
+}
 
 /* Shared memory support code */
 static void
@@ -134,7 +129,7 @@ static const struct wl_callback_listener frame_listener = {
     .done = frame_done,
 };
 
-static void draw_frame(struct client_state *state)
+static void draw_frame(client_state *state)
 {
     struct timespec now;
     clock_gettime(CLOCK_MONOTONIC, &now);
@@ -162,14 +157,14 @@ static void draw_frame(struct client_state *state)
 static void frame_done(void *data, struct wl_callback *cb, uint32_t time)
 {
     wl_callback_destroy(cb);
-    draw_frame((struct client_state *)data);
+    draw_frame(static_cast<client_state *>(data));
 }
 
 static void layer_surface_configure(void *data,
                                     struct zwlr_layer_surface_v1 *surface,
                                     uint32_t serial, uint32_t width, uint32_t height)
 {
-    struct client_state *state = (struct client_state *)data;
+    client_state *state = static_cast<client_state *>(data);
     zwlr_layer_surface_v1_ack_configure(surface, serial);
 
     if (!state->egl_window)
@@ -181,8 +176,13 @@ static void layer_surface_configure(void *data,
         eglMakeCurrent(state->egl_display, state->egl_surface,
                        state->egl_surface, state->egl_context);
 
+        std::string vertex_src = load_shader_src("shaders/vertex.glsl");
+        std::string fragment_src = load_shader_src("shaders/fragment.glsl");
+        const char *vert_src_ptr = vertex_src.c_str();
+        const char *frag_src_ptr = fragment_src.c_str();
+
         GLuint vert = glCreateShader(GL_VERTEX_SHADER);
-        glShaderSource(vert, 1, &vertex_src, NULL);
+        glShaderSource(vert, 1, &vert_src_ptr, NULL);
         glCompileShader(vert);
         GLint ok;
         glGetShaderiv(vert, GL_COMPILE_STATUS, &ok);
@@ -194,7 +194,7 @@ static void layer_surface_configure(void *data,
         }
 
         GLuint frag = glCreateShader(GL_FRAGMENT_SHADER);
-        glShaderSource(frag, 1, &fragment_src, NULL);
+        glShaderSource(frag, 1, &frag_src_ptr, NULL);
         glCompileShader(frag);
 
         GLint ok2;
@@ -212,15 +212,6 @@ static void layer_surface_configure(void *data,
         glAttachShader(program, vert);
         glAttachShader(program, frag);
         glLinkProgram(program);
-        //      GLint ok3;
-        //        glGetProgramiv(program, GL_LINK_STATUS, &ok3);
-        // if (!ok3)
-        // {
-        //     char log[512];
-        //     glGetProgramInfoLog(program, sizeof(log), NULL, log);
-        //     fprintf(stderr, "link error: %s\n", log);
-        // }
-        // fprintf(stderr, "shader_program: %u\n", program);
 
         float vertices[] = {
             0.0f,
@@ -260,26 +251,26 @@ static void
 registry_global(void *data, struct wl_registry *wl_registry,
                 uint32_t name, const char *interface, uint32_t version)
 {
-    struct client_state *state = (struct client_state *)data;
+    client_state *state = static_cast<client_state *>(data);
     if (strcmp(interface, wl_shm_interface.name) == 0)
     {
-        state->wl_shm = (struct wl_shm *)wl_registry_bind(
-            wl_registry, name, &wl_shm_interface, 1);
+        state->wl_shm = static_cast<wl_shm *>(wl_registry_bind(
+            wl_registry, name, &wl_shm_interface, 1));
     }
     else if (strcmp(interface, wl_compositor_interface.name) == 0)
     {
-        state->wl_compositor = (struct wl_compositor *)wl_registry_bind(
-            wl_registry, name, &wl_compositor_interface, 4);
+        state->wl_compositor = static_cast<wl_compositor *>(wl_registry_bind(
+            wl_registry, name, &wl_compositor_interface, 4));
     }
     else if (strcmp(interface, zwlr_layer_shell_v1_interface.name) == 0)
     {
-        state->layer_shell = (struct zwlr_layer_shell_v1 *)wl_registry_bind(
-            wl_registry, name, &zwlr_layer_shell_v1_interface, 1);
+        state->layer_shell = static_cast<zwlr_layer_shell_v1 *>(wl_registry_bind(
+            wl_registry, name, &zwlr_layer_shell_v1_interface, 1));
     }
     else if (strcmp(interface, wl_output_interface.name) == 0)
     {
-        state->wl_output = (struct wl_output *)wl_registry_bind(
-            wl_registry, name, &wl_output_interface, 1);
+        state->wl_output = static_cast<wl_output *>(wl_registry_bind(
+            wl_registry, name, &wl_output_interface, 1));
     }
 }
 
@@ -295,7 +286,7 @@ static const struct wl_registry_listener wl_registry_listener = {
     .global_remove = registry_global_remove,
 };
 
-static void create_layer_surface(struct client_state *state)
+static void create_layer_surface(client_state *state)
 {
     state->layer_wl_surface = wl_compositor_create_surface(state->wl_compositor);
 
@@ -331,7 +322,7 @@ static void create_layer_surface(struct client_state *state)
 
 int main(int argc, char *argv[])
 {
-    struct client_state state = {0};
+    client_state state = {};
 
     state.wl_display = wl_display_connect(NULL);
     state.egl_display = eglGetDisplay((EGLNativeDisplayType)state.wl_display);
